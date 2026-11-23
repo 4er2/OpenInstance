@@ -1,23 +1,16 @@
 --[[
 
-LX Serializer is now open-sourced.
+now open-sourced.
 
 A gift from Garfield Cat Presents
 
 The source is available for anyone who wants to contribute to its development
 
-LX Serializer is still being worked on, and there is more to come.
-There are features to improve, and things to fix
-
-Eventually, once LX Serializer reaches its full power, it will no longer
-be open-sourced. Until then, enjoy this special gift and make the most of it.
-
-If you find bugs or have suggestions, feel free to share them with the
-community. Feedback is always appreciated!!
+If you find bugs or have suggestions, feel free to share them. Feedback is always appreciated!!
 
 Please give credit to the original project if you use or modify its code.
 
-Thank you to everyone who has supported LX Serializer so far.
+Thank you to everyone who has supported Simple Serializer so far. 
 
 Enjoy this special gift <3
 
