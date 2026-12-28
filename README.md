@@ -1,6 +1,6 @@
-# OpenGetInstance
+# OpenInstance
 
-OpenGetInstance is a Roblox instance serializer designed to save game content and export it into Roblox XML files (`.rbxlx`)
+OpenInstance is a Roblox instance serializer designed to save game content and export it into Roblox XML files (`.rbxlx`)
 
 It supports full game serialization, script extraction, and model serialization, with additional handling for properties, references, asset IDs, tags, binary data, and script decompilation
 
@@ -30,7 +30,7 @@ The project is built to handle large instance hierarchies while keeping the seri
 
 ## Requirements
 
-OpenGetInstance requires an executor with file system support
+OpenInstance requires an executor with file system support
 
 The following functions are used when available
 
@@ -57,7 +57,7 @@ Some features depend on executor specific functions and may be unavailable in ce
 
 ## Installation
 
-1. Download the OpenGetInstance source
+1. Download the OpenInstance source
 2. Execute the script in your supported environment
 3. The serializer will initialize its required services
 4. By default, the script automatically starts a full game save
@@ -66,7 +66,7 @@ The default output folder is `LXSerializer`
 
 ## Usage
 
-OpenGetInstance exposes its library through the global environment
+OpenInstance exposes its library through the global environment
 
 ```lua
 local Fish = getgenv().Fish
@@ -110,7 +110,7 @@ This uses model mode and disables decompilation
 
 ## Serialization Modes
 
-OpenGetInstance provides three serialization modes
+OpenInstance provides three serialization modes
 
 | Mode | Description |
 | --- | --- |
@@ -130,7 +130,7 @@ getgenv().LX_CONFIG = {
     Mode = "full",
     Decompile = true,
     Depth = 100,
-    OUT = "OpenGetInstance"
+    OUT = "OpenInstance"
 }
 ```
 
@@ -201,6 +201,6 @@ Please preserve the original project credits when modifying or redistributing th
 
 ## Credits
 
-OpenGetInstance is based on the original serializer source by Garfield Cat Presents
+OpenInstance is based on the original serializer source by Garfield Cat Presents
 
 Credit to the original project and its contributors for the work that made this release possible
