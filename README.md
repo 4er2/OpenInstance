@@ -1,3 +1,5 @@
+![OpenInstance](https://github.com/4er2/OpenInstance/blob/main/OpenInstance.png)
+
 # OpenInstance
 
 OpenInstance is a Roblox instance serializer designed to save game content and export it into Roblox XML files (`.rbxlx`)
@@ -8,25 +10,25 @@ The project is built to handle large instance hierarchies while keeping the seri
 
 ## Features
 
-* Full game serialization
-* Individual instance and model serialization
-* Script extraction with optional decompilation
-* Roblox XML output (`.rbxlx`)
-* Property serialization using Roblox API information
-* ReflectionService property support
-* Hidden property reading when supported by the executor
-* Asset URI extraction
-* Binary property serialization
-* Instance reference preservation
-* CollectionService tag support
-* Optional attribute serialization
-* Automatic player character filtering
-* Optional CoreScript filtering
-* Streaming output for large files
-* Progress display and logging
-* Configurable serialization depth
-* Optional clipboard support
-* Automatic API dump caching
+- Full game serialization
+- Individual instance and model serialization
+- Script extraction with optional decompilation
+- Roblox XML output (`.rbxlx`)
+- Property serialization using Roblox API information
+- ReflectionService property support
+- Hidden property reading when supported by the executor
+- Asset URI extraction
+- Binary property serialization
+- Instance reference preservation
+- CollectionService tag support
+- Optional attribute serialization
+- Automatic player character filtering
+- Optional CoreScript filtering
+- Streaming output for large files
+- Progress display and logging
+- Configurable serialization depth
+- Optional clipboard support
+- Automatic API dump caching
 
 ## Requirements
 
@@ -35,7 +37,7 @@ OpenInstance requires an executor with file system support
 The following functions are used when available
 
 | Function | Purpose |
-| --- | --- |
+|---|---|
 | `writefile` | Writes serialized output |
 | `appendfile` | Streams large output files |
 | `readfile` | Reads cached API information |
@@ -53,7 +55,7 @@ The following functions are used when available
 
 `writefile` is required unless a custom callback is provided
 
-Some features depend on executor specific functions and may be unavailable in certain environments
+Some features depend on executor-specific functions and may be unavailable in certain environments
 
 ## Installation
 
@@ -113,7 +115,7 @@ This uses model mode and disables decompilation
 OpenInstance provides three serialization modes
 
 | Mode | Description |
-| --- | --- |
+|---|---|
 | `full` | Serializes supported instances and their properties |
 | `scripts` | Extracts Script, LocalScript, and ModuleScript instances |
 | `models` | Serializes non-script instances |
@@ -137,7 +139,7 @@ getgenv().LX_CONFIG = {
 ### Available Options
 
 | Option | Default | Description |
-| --- | --- | --- |
+|---|---|---|
 | `Decompile` | `true` | Attempts to decompile supported scripts |
 | `MaxThreads` | `6` | Maximum decompilation thread setting |
 | `DecompileTimeout` | `10` | Decompilation timeout |
@@ -185,7 +187,7 @@ Not every Roblox property can be accessed or serialized in every environment
 
 Script decompilation depends on executor support and cannot guarantee recovery of every script
 
-Server side script source is generally unavailable to clients, so server scripts may be saved without their original source
+Server-side script source is generally unavailable to clients, so server scripts may be saved without their original source
 
 Hidden properties, API information, and certain binary properties also depend on the available executor functions and Roblox environment
 
@@ -204,3 +206,7 @@ Please preserve the original project credits when modifying or redistributing th
 OpenInstance is based on the original serializer source by Garfield Cat Presents
 
 Credit to the original project and its contributors for the work that made this release possible
+
+---
+
+**OpenInstance** · Serializer Suite in LuaU
