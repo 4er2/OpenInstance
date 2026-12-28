@@ -2,79 +2,72 @@
 
 # OpenInstance
 
-OpenInstance is a Roblox instance serializer designed to save game content and export it into Roblox XML files (`.rbxlx`)
-
-It supports full game serialization, script extraction, and model serialization, with additional handling for properties, references, asset IDs, tags, binary data, and script decompilation
-
-The project is built to handle large instance hierarchies while keeping the serialization process organized and configurable
+OpenInstance is a Roblox instance serializer written in Luau. It saves game instances to Roblox XML (`.rbxlx`) and supports full game saves, model saves, and script extraction.
 
 ## Features
 
 - Full game serialization
-- Individual instance and model serialization
-- Script extraction with optional decompilation
-- Roblox XML output (`.rbxlx`)
-- Property serialization using Roblox API information
-- ReflectionService property support
-- Hidden property reading when supported by the executor
+- Instance and model serialization
+- Script extraction and decompilation
+- Roblox XML (`.rbxlx`) output
+- Roblox API property support
+- ReflectionService support
+- Hidden property reading
 - Asset URI extraction
 - Binary property serialization
 - Instance reference preservation
-- CollectionService tag support
-- Optional attribute serialization
-- Automatic player character filtering
-- Optional CoreScript filtering
-- Streaming output for large files
-- Progress display and logging
-- Configurable serialization depth
-- Optional clipboard support
-- Automatic API dump caching
+- CollectionService tags
+- Attribute serialization
+- Player character filtering
+- CoreScript filtering
+- File streaming
+- Serialization progress and logging
+- Configurable hierarchy depth
+- Clipboard support
+- API dump caching
 
 ## Requirements
 
-OpenInstance requires an executor with file system support
-
-The following functions are used when available
+OpenInstance requires an executor with file system support.
 
 | Function | Purpose |
 |---|---|
-| `writefile` | Writes serialized output |
-| `appendfile` | Streams large output files |
+| `writefile` | Writes output files |
+| `appendfile` | Appends streamed output |
 | `readfile` | Reads cached API information |
-| `makefolder` | Creates the output directory |
-| `isfolder` | Checks whether the output directory exists |
-| `isfile` | Checks whether cached files exist |
-| `delfile` | Handles existing files when overwrite protection is disabled |
-| `setclipboard` | Clipboard support |
+| `makefolder` | Creates output folders |
+| `isfolder` | Checks whether a folder exists |
+| `isfile` | Checks whether a file exists |
+| `delfile` | Deletes existing files |
+| `setclipboard` | Copies output to the clipboard |
 | `getproperties` | Retrieves instance properties |
 | `gethiddenproperty` | Reads hidden properties |
-| `decompile` | Decompiles supported scripts |
+| `decompile` | Decompiles scripts |
 | `getscriptbytecode` | Retrieves script bytecode |
-| `gethui` | Provides a GUI parent |
+| `gethui` | Retrieves the executor GUI parent |
 | `protectgui` | Protects the status interface |
 
-`writefile` is required unless a custom callback is provided
+`writefile` is required unless a custom output callback is supplied.
 
-Some features depend on executor-specific functions and may be unavailable in certain environments
+Some functions are optional. Features that depend on them will be unavailable if the executor does not support them.
 
 ## Installation
 
-1. Download the OpenInstance source
-2. Execute the script in your supported environment
-3. The serializer will initialize its required services
-4. By default, the script automatically starts a full game save
+1. Download `Serializer.lua` from the repository.
+2. Execute it in a supported environment.
+3. OpenInstance initializes and starts a full game save by default.
 
-The default output folder is `LXSerializer`
+The default output directory is `LXSerializer`.
 
 ## Usage
 
-OpenInstance exposes its library through the global environment
+The serializer is exposed through `getgenv().Fish`.
 
 ```lua
 local Fish = getgenv().Fish
 ```
 
-### Save an entire game
+### Save a game
 
 ```lua
 local Fish = getgenv().Fish
@@ -82,7 +75,7 @@ local Fish = getgenv().Fish
 Fish.SavePlace("MyPlace")
 ```
 
-### Save a specific instance
+### Save an instance
 
 ```lua
 local Fish = getgenv().Fish
@@ -98,7 +91,7 @@ local Fish = getgenv().Fish
 Fish.SaveScripts(game, "Scripts")
 ```
 
-This uses script mode and enables decompilation
+Uses script mode with decompilation enabled.
 
 ### Save models
 
@@ -108,23 +101,21 @@ local Fish = getgenv().Fish
 Fish.SaveModels(workspace, "Models")
 ```
 
-This uses model mode and disables decompilation
+Uses model mode with decompilation disabled.
 
-## Serialization Modes
-
-OpenInstance provides three serialization modes
+## Serialization modes
 
 | Mode | Description |
 |---|---|
-| `full` | Serializes supported instances and their properties |
+| `full` | Saves supported instances and their properties |
 | `scripts` | Extracts Script, LocalScript, and ModuleScript instances |
-| `models` | Serializes non-script instances |
+| `models` | Saves non-script instances |
 
-The default mode is `full`
+The default mode is `full`.
 
 ## Configuration
 
-Configuration can be supplied through `getgenv().LX_CONFIG` before executing the script
+Configuration is supplied through `getgenv().LX_CONFIG` before execution.
 
 ```lua
 getgenv().LX_CONFIG = {
@@ -136,77 +127,58 @@ getgenv().LX_CONFIG = {
 }
 ```
 
-### Available Options
+### Configuration options
 
 | Option | Default | Description |
 |---|---|---|
-| `Decompile` | `true` | Attempts to decompile supported scripts |
-| `MaxThreads` | `6` | Maximum decompilation thread setting |
+| `Decompile` | `true` | Decompiles supported scripts |
+| `MaxThreads` | `6` | Maximum decompilation threads |
 | `DecompileTimeout` | `10` | Decompilation timeout |
-| `SaveBytecode` | `false` | Controls bytecode saving |
-| `RemovePlayerCharacters` | `true` | Removes player characters from the save |
+| `SaveBytecode` | `false` | Saves script bytecode |
+| `RemovePlayerCharacters` | `true` | Removes player characters |
 | `IncludeBackpack` | `true` | Includes backpack tools |
 | `IgnoreDefaultProps` | `true` | Skips properties matching their defaults |
-| `IgnoreNotArchivable` | `true` | Skips instances that are not archivable |
-| `UseGetProperties` | `true` | Uses the executor property retrieval function |
+| `IgnoreNotArchivable` | `true` | Skips non-archivable instances |
+| `UseGetProperties` | `true` | Uses `getproperties` |
 | `FetchDocs` | `true` | Fetches Roblox API information |
 | `APIProperties` | `true` | Enables API property support |
-| `UseReflectionService` | `true` | Uses ReflectionService when available |
-| `Mode` | `"full"` | Selects the serialization mode |
+| `UseReflectionService` | `true` | Uses ReflectionService |
+| `Mode` | `"full"` | Serialization mode |
 | `Clipboard` | `false` | Enables clipboard output |
-| `AvoidFileOverwrite` | `true` | Prevents automatic deletion of existing files |
+| `AvoidFileOverwrite` | `true` | Prevents overwriting existing files |
 | `KillAllScripts` | `false` | Disables scripts before serialization |
-| `Anonymous` | `false` | Enables anonymous output settings |
+| `Anonymous` | `false` | Enables anonymous output |
 | `EmitTags` | `true` | Includes CollectionService tags |
 | `EmitAttributes` | `false` | Includes instance attributes |
 | `StripCharacters` | `true` | Filters character models |
 | `StripCoreScripts` | `true` | Filters recognized CoreScripts |
-| `Depth` | `100` | Maximum hierarchy traversal depth |
+| `Depth` | `100` | Maximum hierarchy depth |
 | `Notify` | `true` | Enables notifications |
 | `ShowStatus` | `true` | Displays serialization progress |
-| `ReadMe` | `true` | Enables generated readme information |
+| `ReadMe` | `true` | Generates readme information |
 | `StreamToFile` | `true` | Writes output in chunks |
-| `StreamChunk` | `4194304` | Streaming chunk size in bytes |
+| `StreamChunk` | `4194304` | Chunk size in bytes |
 | `LogToFile` | `true` | Enables file logging |
-| `AutoRun` | `true` | Automatically starts a game save |
+| `AutoRun` | `true` | Starts a save automatically |
 | `OUT` | `"LXSerializer"` | Output directory |
 
 ## Output
 
-Serialized files are saved in the configured output directory
+Files are written to the directory specified by `OUT`.
 
-The default output format is Roblox XML (`.rbxlx`)
+The default format is `.rbxlx`.
 
-When streaming is enabled, the serializer writes the output in chunks rather than keeping the entire serialized result in memory
-
-The serializer can also generate supporting readme information and log files depending on the selected configuration
+When `StreamToFile` is enabled, output is written in chunks using `StreamChunk`. Logging and generated readme information are controlled by their respective configuration options.
 
 ## Limitations
 
-Not every Roblox property can be accessed or serialized in every environment
-
-Script decompilation depends on executor support and cannot guarantee recovery of every script
-
-Server-side script source is generally unavailable to clients, so server scripts may be saved without their original source
-
-Hidden properties, API information, and certain binary properties also depend on the available executor functions and Roblox environment
-
-The final result may differ depending on executor capabilities and the contents of the game being serialized
-
-## Contributing
-
-Contributions, bug reports, and suggestions are welcome
-
-If you find an issue or have an improvement in mind, feel free to open an issue or submit a pull request
-
-Please preserve the original project credits when modifying or redistributing the source
+- Some Roblox properties cannot be accessed in every executor.
+- Script decompilation depends on executor support.
+- Server-side script source is generally unavailable to clients.
+- Hidden properties require the appropriate executor functions.
+- Binary property support depends on the available APIs.
 
 ## Credits
 
-OpenInstance is based on the original serializer source by Garfield Cat Presents
+Based on the original serializer by Garfield Cat Presents.
 
-Credit to the original project and its contributors for the work that made this release possible
-
----
-
-**OpenInstance** · Serializer Suite in LuaU
