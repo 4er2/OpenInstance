@@ -2,53 +2,57 @@
 
 # OpenInstance
 
-OpenInstance is a Roblox instance serializer designed to save instance data and make it possible to recreate it later.
+OpenInstance is a Roblox instance serializer designed to make saving and recreating instances easier for developers.
 
-The project aims to provide a straightforward way for developers to serialize Roblox instances without having to manually collect and store their properties.
+The project focuses on providing a simple interface for serializing instance data, allowing it to be stored and reused when needed.
 
 ## Overview
 
-OpenInstance is being developed as a general-purpose serialization tool for Roblox. Its focus is on making instance data easier to save, transfer, and reuse across projects.
+Serializing Roblox instances can involve handling a large amount of instance data and properties. OpenInstance aims to simplify that process through a single, accessible API.
 
-The project is still in development, and its implementation and API are subject to change.
+The project is intended to be useful for developers working with Roblox instances, whether they're preserving objects, transferring data, or building tools that rely on serialized instances.
 
 ## Usage
 
-The main interface is `Save`.
+OpenInstance exposes its main functionality through `getgenv().Save`.
 
 ```lua
+local Save = getgenv().Save
+
 Save(workspace)
 ```
 
-This is the planned basic usage. Additional arguments and behavior will be documented as the API takes shape.
+You can also call it directly:
+
+```lua
+getgenv().Save(workspace)
+```
 
 ## API
 
-### `Save(instance)`
+### `getgenv().Save(instance)`
 
-The main serialization entry point.
+The main entry point for OpenInstance.
 
 | Parameter | Description |
 |---|---|
-| `instance` | The Roblox instance to serialize. |
+| `instance` | The instance to pass to the serializer. |
 
-The exact return format and supported options are still being developed.
+The exact return format and additional arguments will be documented as the implementation develops.
 
 ## Development
 
-OpenInstance is an ongoing project. The serializer and its API are not finalized yet, so documentation will be updated as development progresses.
+OpenInstance is currently in development. Its implementation, API, and available functionality may change as the project progresses.
 
-Contributions, suggestions, and bug reports are welcome.
+Documentation will be updated alongside development to reflect changes and additions.
 
 ## Contributing
 
-If you want to contribute, you can:
+Contributions and suggestions are welcome.
 
-- Report bugs or unexpected behavior.
-- Suggest improvements or new features.
-- Submit changes through pull requests.
+If you find an issue or have an idea for improving OpenInstance, feel free to open an issue or submit a pull request.
 
-Please keep contributions relevant to the project's goals and avoid introducing unrelated changes.
+When contributing, try to keep changes focused on the project and include a description of what was changed.
 
 ## License
 
